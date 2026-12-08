@@ -27,7 +27,7 @@ function Check() {
 }
 
 /** One pack: its price, what it holds, and the button that opens Stripe's payment (signed in or not). */
-export function PackCard({ offer, compact = false, current = false }: { offer: Offer; compact?: boolean; current?: boolean }) {
+export function PackCard({ offer, compact = false, current = false, primary = false }: { offer: Offer; compact?: boolean; current?: boolean; primary?: boolean }) {
   const { t, locale } = useI18n();
   const p = t.pricing;
   const pack = p.packs[offer];
@@ -73,7 +73,7 @@ export function PackCard({ offer, compact = false, current = false }: { offer: O
         {current ? (
           <p className="rounded-lg border border-border py-2 text-center text-xs text-muted">{p.current}</p>
         ) : (
-          <BillingButton route="checkout" offer={offer} block className={`${pro ? "btn-primary" : "btn-secondary"} w-full !px-4 !py-2.5 !text-sm`}>
+          <BillingButton route="checkout" offer={offer} block className={`${pro || primary ? "btn-primary" : "btn-secondary"} w-full !px-4 !py-2.5 !text-sm`}>
             {p.cta(name)}
           </BillingButton>
         )}
@@ -92,7 +92,8 @@ export function PricingPlans({ compact = false, currentPlan = null }: { compact?
   const offers = compact ? buyableOffers(currentPlan) : OFFERS;
   // Phones: one pack at a time behind a three-way switch, Pro shown first, instead of three tall cards in a column.
   const starterPromo = useBlackFriday("starter");
-  const [picked, setPicked] = useState<Offer>(offers.includes("monthly") ? "monthly" : (offers[0] ?? "monthly"));
+  // The cheapest pack first: the first price a visitor sees is the one that decides whether to go on, and Pro is one tap away.
+  const [picked, setPicked] = useState<Offer>(offers.includes("starter") ? "starter" : offers.includes("monthly") ? "monthly" : (offers[0] ?? "monthly"));
   if (!offers.length) return null;
   const shown = offers.includes(picked) ? picked : offers[0];
   return (
@@ -121,7 +122,7 @@ export function PricingPlans({ compact = false, currentPlan = null }: { compact?
             })}
           </div>
           <div className={offers.includes("monthly") ? "mx-auto max-w-xs pt-5" : "mx-auto max-w-xs pt-3"}>
-            <PackCard offer={shown} compact={compact} current={!compact && shown === currentPlan} />
+            <PackCard offer={shown} compact={compact} current={!compact && shown === currentPlan} primary />
           </div>
         </div>
       )}

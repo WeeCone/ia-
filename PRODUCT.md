@@ -100,3 +100,6 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 
 ## Blog, 10 new French guides (2026-11-27)
 - analyse-multi-unites-de-temps, atr-volatilite-et-stop-loss, analyser-un-graphique-tradingview, price-action-pour-debutants, journal-de-trading, psychologie-du-trading, analyse-technique-forex, analyse-technique-ethereum, ichimoku-kinko-hyo, swing-trading-ou-day-trading (files src/content/blog-fr-4a..4e.ts). Aimed at searches near the Google Ads keyword plan (read a chart, TradingView, support/resistance, multi-time frame, forex, Ethereum). Each: 1 000-1 350 words, question-style h2, internal links to existing guides, one mention of Scanzivo, the investment warning at the end. French only for now; the other languages are not translated yet.
+
+## Default pack on phones (2026-12-08)
+- The pack switcher (phones and the free-reading dialog) opens on Starter (10 €/month) instead of Pro, with a filled button for the pack shown; Pro and À vie are one tap away. On wider screens the three cards are shown as before (Pro still highlighted). Reason: the first price seen decides whether a visitor goes on (19 clicks on "Débloquer", 3 payments started); a guess to be read in the step counters, not a measured fact.
