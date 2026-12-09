@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const ko: Dict = {
   meta: {
     title: "Scanzivo — AI가 트레이딩 차트를 몇 초 만에 분석",
-    description: "차트 스크린샷(TradingView, Binance, MetaTrader)을 보내기만 하면 AI가 추세를 읽고, 지지선과 저항선을 그리고, 수치가 담긴 플랜을 제시합니다. 첫 분석은 무료입니다.",
+    description: "AI 트레이딩 소프트웨어: 차트 스크린샷을 보내면 AI가 추세를 읽고 지지선·저항선을 그리고 수치가 담긴 플랜을 제시합니다. 첫 분석은 무료입니다.",
     pricingTitle: "요금 — Scanzivo",
     pricingDescription: "팩과 요금: Starter, Pro, 평생 이용권. 약정 없음. 차트 무료 분석부터 시작해 보세요.",
     skipLink: "본문으로 건너뛰기",

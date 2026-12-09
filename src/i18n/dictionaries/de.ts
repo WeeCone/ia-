@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const de: Dict = {
   meta: {
     title: "Scanzivo — KI-Chartanalyse für Trader, in wenigen Sekunden",
-    description: "Senden Sie einen Screenshot Ihres Charts (TradingView, Binance, MetaTrader): Die KI liest den Trend, zeichnet Unterstützungen und Widerstände ein und erstellt einen Plan mit konkreten Zahlen. Erste Auswertung kostenlos.",
+    description: "KI-Trading-Software: Chart-Screenshot senden, die KI liest den Trend, zeichnet Unterstützungen und Widerstände und erstellt einen Plan. Erste Auswertung gratis.",
     pricingTitle: "Preise — Scanzivo",
     pricingDescription: "Pakete und Preise: Starter, Pro und Lifetime, jederzeit kündbar. Starten Sie mit einer kostenlosen Auswertung Ihres Charts.",
     skipLink: "Zum Inhalt springen",

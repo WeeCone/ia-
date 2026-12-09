@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const it: Dict = {
   meta: {
     title: "Scanzivo — Analisi dei grafici di trading con l'IA",
-    description: "Carichi uno screenshot del Suo grafico (TradingView, Binance, MetaTrader): l'IA legge il trend, traccia supporti e resistenze e mette i numeri in un piano. Prima lettura gratuita.",
+    description: "Software di trading con IA: carichi uno screenshot e l'IA legge il trend, traccia supporti e resistenze e propone un piano con i numeri. Prima lettura gratuita.",
     pricingTitle: "Prezzi — Scanzivo",
     pricingDescription: "Pacchetti e prezzi: Starter, Pro e A vita, senza vincoli. Inizi con una lettura gratuita del Suo grafico.",
     skipLink: "Vai al contenuto",

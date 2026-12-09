@@ -53,7 +53,7 @@ export default async function Home() {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       inLanguage: locale,
-      description: t.hero.subtitle,
+      description: t.meta.description,
       // The gold page, as a specialisation of the application (shown where the language has one).
       ...(gold ? { featureList: [gold.title, gold.lede] } : {}),
       image: `${site}/og`,

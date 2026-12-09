@@ -2,7 +2,7 @@
 export const fr = {
   meta: {
     title: "Scanzivo — Analyse de graphique trading par IA",
-    description: "Envoyez une capture de votre graphique (TradingView, Binance, MetaTrader) : l'IA lit la tendance, trace supports et résistances et chiffre un plan. Première lecture gratuite.",
+    description: "Logiciel de trading IA : envoyez une capture de votre graphique, l'IA lit la tendance, trace supports et résistances et chiffre un plan. Lecture gratuite.",
     pricingTitle: "Tarifs — Scanzivo",
     pricingDescription: "Packs et tarifs : Starter, Pro et À vie, sans engagement. Commencez par une lecture gratuite de votre graphique.",
     skipLink: "Aller au contenu",

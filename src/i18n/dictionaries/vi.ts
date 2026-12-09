@@ -3,7 +3,7 @@ import type { Dict } from "./fr";
 export const vi: Dict = {
   meta: {
     title: "Scanzivo — AI phân tích biểu đồ giao dịch trong vài giây",
-    description: "Gửi ảnh chụp biểu đồ (TradingView, Binance, MetaTrader): AI đọc xu hướng, vẽ hỗ trợ và kháng cự, và đưa ra kế hoạch có số liệu. Lần đọc đầu tiên miễn phí.",
+    description: "Phần mềm giao dịch AI: gửi ảnh chụp biểu đồ, AI đọc xu hướng, vẽ hỗ trợ và kháng cự, và đưa ra kế hoạch có số liệu. Lần đọc đầu tiên miễn phí.",
     pricingTitle: "Bảng giá — Scanzivo",
     pricingDescription: "Các gói và bảng giá: Starter, Pro và Trọn đời, không ràng buộc. Hãy bắt đầu bằng một lần đọc biểu đồ miễn phí.",
     skipLink: "Chuyển đến nội dung",
