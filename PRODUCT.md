@@ -103,3 +103,8 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 
 ## Default pack on phones (2026-12-08)
 - The pack switcher (phones and the free-reading dialog) opens on Starter (10 €/month) instead of Pro, with a filled button for the pack shown; Pro and À vie are one tap away. On wider screens the three cards are shown as before (Pro still highlighted). Reason: the first price seen decides whether a visitor goes on (19 clicks on "Débloquer", 3 payments started); a guess to be read in the step counters, not a measured fact.
+
+## SEO « logiciel de trading IA » (2026-12-09)
+- L'expression « logiciel de trading IA » (et ses équivalents : AI trading software, software de trading con IA, KI-Trading-Software…) est dans la meta description d'accueil des 10 langues, le JSON-LD SoftwareApplication et llms.txt.
+- Toujours accompagnée de la précision « lit vos graphiques / ne passe aucun ordre » : l'intention de recherche courante est le robot automatique, que Scanzivo n'est pas.
+- 8 nouveaux guides FR (src/content/blog-fr-5a..5d.ts) autour de ce mot-clé.
