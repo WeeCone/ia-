@@ -108,3 +108,8 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 - L'expression « logiciel de trading IA » (et ses équivalents : AI trading software, software de trading con IA, KI-Trading-Software…) est dans la meta description d'accueil des 10 langues, le JSON-LD SoftwareApplication et llms.txt.
 - Toujours accompagnée de la précision « lit vos graphiques / ne passe aucun ordre » : l'intention de recherche courante est le robot automatique, que Scanzivo n'est pas.
 - 8 nouveaux guides FR (src/content/blog-fr-5a..5d.ts) autour de ce mot-clé.
+
+## Visites venant des IA (2026-12-16)
+- Déjà en place : robots.txt nomme les robots OpenAI/Perplexity/Claude/Google/Apple ; track.ts range chatgpt.com (referrer ou utm_source), perplexity, claude, gemini, copilot, mistral sous leur nom dans funnelBySource (admin/ops).
+- Ajouté : IndexNow (clé public/ca2afe6be8bb60cc0c94910a6da95625.txt + scripts/indexnow.mjs) pour prévenir Bing, dont dépend la recherche de ChatGPT. À lancer après chaque déploiement : `node scripts/indexnow.mjs`.
+- À faire côté propriétaire : créer le compte Bing Webmaster Tools et y envoyer le sitemap.
