@@ -108,8 +108,8 @@ export type LiveVisitor = {
 
 /** Free readings (the preview before paying) over a period: how many were asked for and what they cost. */
 export type AdminFreeReadings = {
-  days: { day: string; asked: number; charts: number; unlocked: number; costEur: number }[];
-  totals: { asked: number; charts: number; unlocked: number; costEur: number; costPerReadingEur: number };
+  days: { day: string; asked: number; charts: number; unlocked: number; costEur: number; visitors: number; once: number; twice: number; atLimit: number }[];
+  totals: { asked: number; charts: number; unlocked: number; costEur: number; costPerReadingEur: number; visitors: number; atLimit: number };
   locales: Record<string, number>;
   /** The assets asked for, most frequent first (as the AI read them on the screenshot). */
   assets: { asset: string; count: number }[];

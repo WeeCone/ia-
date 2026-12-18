@@ -433,10 +433,11 @@ export function FreeReadingsTab({ reloadKey }: { reloadKey: number }) {
       {picker}
       <h3 className="display mt-6 text-xl">Lectures gratuites</h3>
       <p className="mt-1 text-xs text-muted">
-        Des lectures, pas des personnes : aucune identité n&apos;est gardée. « Demandées » compte aussi les images qui n&apos;étaient pas un graphique (jours UTC).
+        Les lectures ne sont pas des personnes. « Visiteurs » compte une empreinte anonyme par adresse et par jour : plusieurs personnes derrière une même adresse comptent pour une, et la même personne un autre jour recompte. « Demandées » compte aussi les images qui n&apos;étaient pas un graphique (jours UTC).
       </p>
-      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
         <Tile label="Demandées" value={int(totals.asked)} hint={`${int(totals.charts)} sur un vrai graphique`} />
+        <Tile label="Visiteurs distincts" value={int(totals.visitors)} hint={`${int(totals.atLimit)} ont atteint la limite de 3 (jour par jour)`} />
         <Tile label="Débloquées" value={int(totals.unlocked)} hint="devenues une analyse payante" />
         <Tile label="Coût IA" value={cents(totals.costEur)} hint={`sur ${period} jours`} />
         <Tile label="Coût par lecture" value={totals.costPerReadingEur ? `${(totals.costPerReadingEur * 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} c` : "—"} hint="centimes d'euro" />
@@ -455,12 +456,14 @@ export function FreeReadingsTab({ reloadKey }: { reloadKey: number }) {
       )}
       {rows.length > 0 && (
         <div className="panel mt-4 overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs text-muted">
                 <th className="px-4 py-2.5 font-medium">Jour</th>
                 <th className="px-4 py-2.5 text-right font-medium">Demandées</th>
                 <th className="px-4 py-2.5 text-right font-medium">Graphiques</th>
+                <th className="px-4 py-2.5 text-right font-medium">Visiteurs</th>
+                <th className="px-4 py-2.5 text-right font-medium">1 / 2 / 3 lectures</th>
                 <th className="px-4 py-2.5 text-right font-medium">Débloquées</th>
                 <th className="px-4 py-2.5 text-right font-medium">Coût</th>
               </tr>
@@ -471,6 +474,8 @@ export function FreeReadingsTab({ reloadKey }: { reloadKey: number }) {
                   <td className="px-4 py-2.5">{shortDay(row.day)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{int(row.asked)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{int(row.charts)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{int(row.visitors)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{int(row.once)} / {int(row.twice)} / {int(row.atLimit)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{int(row.unlocked)}</td>
                   <td className="px-4 py-2.5 text-right font-mono tabular-nums">{cents(row.costEur)}</td>
                 </tr>

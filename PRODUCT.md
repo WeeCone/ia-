@@ -114,3 +114,6 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 - Les abonnés existants gardent leur prix (leur abonnement Stripe n'est pas touché). L'admin estime leur chiffre d'affaires avec LEGACY_PRICE_EUR (10 / 19 / 99 €).
 - Un abonné Starter qui passe en Pro en un clic paie le nouveau prix Pro.
 - Pas de devise USD pour l'instant : les visiteurs américains paient en euros.
+
+## Visiteurs distincts des lectures gratuites (2026-12-18)
+- Admin > Lectures gratuites : « Visiteurs » par jour (une empreinte anonyme par adresse et par jour, collection previewLimits), répartition 1 / 2 / 3 lectures et nombre de visiteurs ayant atteint la limite. Lecture seule, aucune donnée personnelle. Limites : plusieurs personnes derrière une adresse comptent pour une ; une même personne un autre jour recompte.
