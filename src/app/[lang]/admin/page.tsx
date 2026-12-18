@@ -12,7 +12,7 @@ import type { AdminOverview, AdminReview, AdminUser, ReviewStatus } from "@/lib/
 import { adminFetch } from "@/lib/admin-client";
 import { optOutOfTracking } from "@/lib/track";
 import { auth } from "@/lib/firebase";
-import { MONTHLY_BUDGET_EUR, OFFER_PRICE_EUR as PRICE, PLAN_LABELS, type Plan } from "@/lib/plans";
+import { MONTHLY_BUDGET_EUR, LEGACY_PRICE_EUR as PRICE, PLAN_LABELS, type Plan } from "@/lib/plans";
 
 const euros = (value: number) => value.toLocaleString("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const date = (ms: number | null) =>

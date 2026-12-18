@@ -60,24 +60,26 @@ export const hasChat = (plan: Plan | undefined) => plan === "monthly" || plan ==
 export const CHAT_QUESTIONS_PER_DAY = 1;
 
 /**
- * Prices by currency. The euro grid applies to the French, English, Spanish, Italian and German site; the Japanese,
+ * Prices by currency (doubled on 2026-12-18 to test the US market; subscribers keep their price). The euro grid applies to the French, English, Spanish, Italian and German site; the Japanese,
  * Korean, Vietnamese, Indonesian and Portuguese (Brazilian) sites show and charge their own currency, at prices set for
  * local purchasing power (Japan and Korea about the euro value, Vietnam, Indonesia and Brazil about 40 % lower). Format with formatPrice() for the visitor's language.
  */
 export type Currency = "eur" | "jpy" | "krw" | "vnd" | "idr" | "brl";
 export const OFFER_PRICES: Record<Currency, Record<Offer, number>> = {
-  eur: { starter: 10, monthly: 19, lifetime: 99 },
-  jpy: { starter: 1500, monthly: 2980, lifetime: 14800 },
-  krw: { starter: 14900, monthly: 27900, lifetime: 139000 },
-  vnd: { starter: 149000, monthly: 279000, lifetime: 1490000 },
-  idr: { starter: 99000, monthly: 189000, lifetime: 990000 },
-  brl: { starter: 39.9, monthly: 69.9, lifetime: 349.9 },
+  eur: { starter: 20, monthly: 38, lifetime: 198 },
+  jpy: { starter: 3000, monthly: 5960, lifetime: 29600 },
+  krw: { starter: 29800, monthly: 55800, lifetime: 278000 },
+  vnd: { starter: 298000, monthly: 558000, lifetime: 2980000 },
+  idr: { starter: 198000, monthly: 378000, lifetime: 1980000 },
+  brl: { starter: 79.8, monthly: 139.8, lifetime: 699.8 },
 };
 export const LOCALE_CURRENCY: Record<Locale, Currency> = { fr: "eur", en: "eur", es: "eur", ja: "jpy", ko: "krw", vi: "vnd", id: "idr", it: "eur", de: "eur", pt: "brl" };
 export const isCurrency = (value: string | null | undefined): value is Currency => !!value && value in OFFER_PRICES;
 
 /** The euro grid, for the admin's estimates and the French texts. */
 export const OFFER_PRICE_EUR = OFFER_PRICES.eur;
+/** What existing subscribers still pay (the grid before it doubled on 2026-12-18), for the admin's revenue estimates. */
+export const LEGACY_PRICE_EUR: Record<Offer, number> = { starter: 10, monthly: 19, lifetime: 99 };
 
 /** Stripe counts yen, won and dong in whole units, euros, reais and rupiah in hundredths. */
 const ZERO_DECIMAL: Currency[] = ["jpy", "krw", "vnd"];

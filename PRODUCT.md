@@ -108,3 +108,9 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 - L'expression « logiciel de trading IA » (et ses équivalents : AI trading software, software de trading con IA, KI-Trading-Software…) est dans la meta description d'accueil des 10 langues, le JSON-LD SoftwareApplication et llms.txt.
 - Toujours accompagnée de la précision « lit vos graphiques / ne passe aucun ordre » : l'intention de recherche courante est le robot automatique, que Scanzivo n'est pas.
 - 8 nouveaux guides FR (src/content/blog-fr-5a..5d.ts) autour de ce mot-clé.
+
+## Prix ×2 (2026-12-18)
+- Test du marché américain, demandé par le propriétaire : toutes les grilles de prix doublées (OFFER_PRICES dans src/lib/plans.ts) : € 20 / 38 / 198, ¥ 3 000 / 5 960 / 29 600, ₩ 29 800 / 55 800 / 278 000, ₫ 298 000 / 558 000 / 2 980 000, Rp 198 000 / 378 000 / 1 980 000, R$ 79,8 / 139,8 / 699,8.
+- Les abonnés existants gardent leur prix (leur abonnement Stripe n'est pas touché). L'admin estime leur chiffre d'affaires avec LEGACY_PRICE_EUR (10 / 19 / 99 €).
+- Un abonné Starter qui passe en Pro en un clic paie le nouveau prix Pro.
+- Pas de devise USD pour l'instant : les visiteurs américains paient en euros.
