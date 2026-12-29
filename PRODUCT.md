@@ -118,3 +118,6 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 - Déjà en place : robots.txt nomme les robots OpenAI/Perplexity/Claude/Google/Apple ; track.ts range chatgpt.com (referrer ou utm_source), perplexity, claude, gemini, copilot, mistral sous leur nom dans funnelBySource (admin/ops).
 - Ajouté : IndexNow (clé public/ca2afe6be8bb60cc0c94910a6da95625.txt + scripts/indexnow.mjs) pour prévenir Bing, dont dépend la recherche de ChatGPT. À lancer après chaque déploiement : `node scripts/indexnow.mjs`.
 - À faire côté propriétaire : créer le compte Bing Webmaster Tools et y envoyer le sitemap.
+
+## Visiteurs distincts des lectures gratuites (2026-12-18)
+- Admin > Lectures gratuites : « Visiteurs » par jour (une empreinte anonyme par adresse et par jour, collection previewLimits), répartition 1 / 2 / 3 lectures et nombre de visiteurs ayant atteint la limite. Lecture seule, aucune donnée personnelle. Limites : plusieurs personnes derrière une adresse comptent pour une ; une même personne un autre jour recompte.
