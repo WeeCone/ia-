@@ -121,3 +121,6 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 
 ## Visiteurs distincts des lectures gratuites (2026-12-18)
 - Admin > Lectures gratuites : « Visiteurs » par jour (une empreinte anonyme par adresse et par jour, collection previewLimits), répartition 1 / 2 / 3 lectures et nombre de visiteurs ayant atteint la limite. Lecture seule, aucune donnée personnelle. Limites : plusieurs personnes derrière une adresse comptent pour une ; une même personne un autre jour recompte.
+
+## Inscription par Google fermée (2026-12-29)
+- Demande du propriétaire (bug) : plus d'inscription avec Google. Le bouton est retiré de /auth/signup ; sur /auth/login, un compte Google nouveau est supprimé aussitôt avec le message auth.googleClosed. Les clients déjà inscrits par Google se connectent toujours.

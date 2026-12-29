@@ -7,8 +7,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { preloadStripe } from "@/components/checkout-dialog";
 import { hasPendingOffer } from "@/lib/offers-client";
 import { hasPendingChart } from "@/lib/pending-chart";
-import { AuthCard, Divider, FormError } from "@/components/auth-card";
-import { GoogleButton } from "@/components/google-button";
+import { AuthCard, FormError } from "@/components/auth-card";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { auth } from "@/lib/firebase";
 import { ensureUserProfile } from "@/lib/users";
@@ -72,8 +71,6 @@ export default function SignupPage() {
       title={a.signup.title}
       subtitle={context === "offer" ? a.signup.subtitleOffer : context === "chart" ? a.signup.subtitleChart : a.signup.subtitle}
     >
-      <GoogleButton onError={setError} />
-      <Divider />
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="field">
           <span>{a.email}</span>

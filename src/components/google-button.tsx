@@ -1,6 +1,6 @@
 "use client";
 
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, getAdditionalUserInfo, signInWithPopup, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authErrorMessage } from "@/lib/auth-errors";
@@ -16,7 +16,15 @@ export function GoogleButton({ onError }: { onError: (message: string) => void }
   async function handleClick() {
     setPending(true);
     try {
-      const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+      const result = await signInWithPopup(auth, new GoogleAuthProvider());
+      const { user } = result;
+      // Sign-up with Google is closed: a brand-new Google account is removed again. Existing accounts keep signing in.
+      if (getAdditionalUserInfo(result)?.isNewUser) {
+        await user.delete().catch(() => signOut(auth));
+        onError(t.auth.googleClosed);
+        setPending(false);
+        return;
+      }
       await ensureUserProfile(user, undefined, locale);
       router.replace(href("/dashboard"));
     } catch (error) {

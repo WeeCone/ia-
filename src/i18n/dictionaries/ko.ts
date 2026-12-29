@@ -387,6 +387,7 @@ export const ko: Dict = {
     emailPlaceholder: "you@example.com",
     password: "비밀번호",
     google: "Google로 계속하기",
+    googleClosed: "Google로 가입하는 기능은 더 이상 제공되지 않습니다. 이메일과 비밀번호로 가입해 주세요.",
     login: {
       title: "다시 오신 것을 환영합니다",
       subtitle: "로그인하고 차트를 분석하세요.",

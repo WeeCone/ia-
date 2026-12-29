@@ -392,6 +392,7 @@ export const ja: Dict = {
     emailPlaceholder: "you@example.com",
     password: "パスワード",
     google: "Googleで続ける",
+    googleClosed: "Googleでの新規登録は終了しました。メールアドレスとパスワードで登録してください。",
     login: {
       title: "おかえりなさい",
       subtitle: "ログインしてチャートを分析しましょう。",

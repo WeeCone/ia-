@@ -392,6 +392,7 @@ export const de: Dict = {
     emailPlaceholder: "sie@beispiel.de",
     password: "Passwort",
     google: "Weiter mit Google",
+    googleClosed: "Die Registrierung mit Google ist nicht mehr möglich. Registrieren Sie sich mit E-Mail und Passwort.",
     login: {
       title: "Willkommen zurück",
       subtitle: "Melden Sie sich an, um Ihre Charts zu analysieren.",

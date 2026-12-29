@@ -387,6 +387,7 @@ export const id: Dict = {
     emailPlaceholder: "anda@contoh.com",
     password: "Kata sandi",
     google: "Lanjutkan dengan Google",
+    googleClosed: "Pendaftaran dengan Google tidak tersedia lagi. Daftar dengan email dan kata sandi.",
     login: {
       title: "Selamat datang kembali",
       subtitle: "Masuk untuk menganalisis grafik Anda.",

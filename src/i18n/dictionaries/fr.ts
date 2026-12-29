@@ -391,6 +391,7 @@ export const fr = {
     emailPlaceholder: "vous@exemple.com",
     password: "Mot de passe",
     google: "Continuer avec Google",
+    googleClosed: "La création de compte avec Google n'est plus disponible. Inscrivez-vous avec votre e-mail et un mot de passe.",
     login: {
       title: "Content de vous revoir",
       subtitle: "Connectez-vous pour analyser vos graphiques.",

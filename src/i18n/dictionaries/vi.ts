@@ -387,6 +387,7 @@ export const vi: Dict = {
     emailPlaceholder: "ban@example.com",
     password: "Mật khẩu",
     google: "Tiếp tục với Google",
+    googleClosed: "Không thể tạo tài khoản bằng Google nữa. Hãy đăng ký bằng email và mật khẩu.",
     login: {
       title: "Chào mừng trở lại",
       subtitle: "Đăng nhập để phân tích biểu đồ.",
