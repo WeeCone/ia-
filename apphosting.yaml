@@ -29,7 +29,7 @@ env:
     value: "none" # remplacer par l'UID (Firebase → Authentication → Utilisateurs)
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_ADMIN_EMAILS
-    value: d.mougin@hotmail.com
+    value: d.mougin@hotmail.com,anthosimo33@gmail.com
     availability: [BUILD, RUNTIME]
 
   # Pixel Meta (public, inclus dans le code du site). Chargé seulement après accord dans le bandeau cookies.
