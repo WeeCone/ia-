@@ -772,6 +772,15 @@ export const en: Dict = {
       thanks: "Noted. You can change your mind at any time from the link at the bottom of our emails.",
     },
     unsubscribed: { title: "You are unsubscribed", text: "You will no longer receive tips or offers from Scanzivo by email. Emails about your account and payments continue." },
+    starterTest: {
+      subject: (first: string) => `Starter for ${first} the first month`,
+      heading: (first: string) => `Try Scanzivo for ${first}`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `You have a Scanzivo account and have not tried a pack yet. Here is a low-cost way to test: the first month of the Starter pack for ${first}, instead of ${normal}.`,
+          `Starter gives one analysis a day, with the verdict and the plan with numbers (entry, stop, targets). Enter the code ${code} when you pay. The offer is valid until ${until}, then ${normal} a month, no commitment: cancel whenever you like.`,
+      ],
+      cta: "Get the offer",
+    },
     relance: {
       sentBecause: "You are receiving this email because you agreed to receive Scanzivo's tips.",
       unsubscribe: "Unsubscribe",

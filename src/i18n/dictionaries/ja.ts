@@ -763,6 +763,15 @@ export const ja: Dict = {
       thanks: "承知しました。お気持ちが変わったときは、メール下部のリンクからいつでも変更できます。",
     },
     unsubscribed: { title: "配信を停止しました", text: "Scanzivoからのヒントやご案内のメールは、今後お送りしません。アカウントやお支払いに関するメールは引き続きお届けします。" },
+    starterTest: {
+      subject: (first: string) => `Starterプラン、初月${first}`,
+      heading: (first: string) => `Scanzivoを${first}でお試しください`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Scanzivoのアカウントをお持ちで、まだプランをお試しでない方へ。Starterプランの初月を${first}（通常${normal}）でお試しいただけます。`,
+          `Starterは1日1回の分析と、結論および数値付きのプラン（エントリー、ストップ、目標）を提供します。お支払い時にコード ${code} を入力してください。${until}まで有効で、その後は月額${normal}です。いつでも解約できます。`,
+      ],
+      cta: "特典を利用する",
+    },
     relance: {
       sentBecause: "このメールは、Scanzivoからのヒントの受け取りにご同意いただいたためお送りしています。",
       unsubscribe: "配信を停止する",

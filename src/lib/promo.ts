@@ -18,3 +18,15 @@ export const blackFridayActive = (offer: Offer | null | undefined, now = Date.no
 
 /** The first month's price, from the normal one. */
 export const blackFridayPrice = (amount: number) => Math.round(amount * (100 - BLACK_FRIDAY.percentOff)) / 100;
+
+/**
+ * The Starter test sent by e-mail (2027-01): the first month at 5 % of the price (1 € on the euro grid), by entering a
+ * code at payment, then the normal price, cancel any time. The coupon only applies to the Starter product and expires
+ * on 31 January 2027 at midnight, Paris time (22:59:59 UTC).
+ */
+export const STARTER_TEST = {
+  code: "STARTER1",
+  couponId: "STARTER1-2027",
+  percentOff: 95,
+  endsAt: Date.UTC(2027, 0, 31, 22, 59, 59),
+};

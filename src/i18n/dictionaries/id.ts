@@ -758,6 +758,15 @@ export const id: Dict = {
       thanks: "Sudah dicatat. Anda dapat mengubah pilihan kapan saja lewat tautan di bagian bawah email kami.",
     },
     unsubscribed: { title: "Anda telah berhenti berlangganan", text: "Anda tidak akan lagi menerima email tips atau penawaran dari Scanzivo. Email terkait akun dan pembayaran Anda tetap dikirim." },
+    starterTest: {
+      subject: (first: string) => `Starter bulan pertama ${first}`,
+      heading: (first: string) => `Coba Scanzivo seharga ${first}`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Anda punya akun Scanzivo tetapi belum mencoba paket apa pun. Ini cara mencoba dengan biaya kecil: bulan pertama paket Starter seharga ${first}, bukan ${normal}.`,
+          `Starter memberi satu analisis per hari, beserta kesimpulan dan rencana dengan angka (entri, stop, target). Masukkan kode ${code} saat membayar. Penawaran berlaku hingga ${until}, lalu ${normal} per bulan, tanpa kontrak: batalkan kapan saja.`,
+      ],
+      cta: "Ambil penawaran",
+    },
     relance: {
       sentBecause: "Anda menerima email ini karena Anda setuju menerima tips dari Scanzivo.",
       unsubscribe: "Berhenti berlangganan",

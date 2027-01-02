@@ -121,3 +121,10 @@ WCAG 2.1 AA contrast and keyboard access on public pages; meaning never carried 
 
 ## Visiteurs distincts des lectures gratuites (2026-12-18)
 - Admin > Lectures gratuites : « Visiteurs » par jour (une empreinte anonyme par adresse et par jour, collection previewLimits), répartition 1 / 2 / 3 lectures et nombre de visiteurs ayant atteint la limite. Lecture seule, aucune donnée personnelle. Limites : plusieurs personnes derrière une adresse comptent pour une ; une même personne un autre jour recompte.
+
+## Test Starter à 1 € par e-mail (2027-01)
+- Offre : 1er mois du Starter à 5 % du prix (1 € sur la grille euro, coupon 95 %, une seule facture), code STARTER1 saisi au paiement, jusqu'au 31/01/2027 à minuit (Paris). Coupon Stripe STARTER1-2027 limité au produit Starter, créé à la demande par src/lib/promo-server.ts (starterTestCode). Le champ « code promo » est désormais affiché dans le paiement Stripe pour tous les packs (le coupon ne vaut que pour Starter).
+- Envoi : POST /api/cron/starter-test (Bearer CRON_SECRET, introuvable sans ce secret). ?dry=1 compte, ?to=adresse&l=fr envoie une copie de test, sans paramètre envoie pour de bon (200 comptes max par passage, une fois par compte : starterTestAt).
+- Public : uniquement les comptes avec marketingConsent=true et sans achat (ni plan ni client Stripe), lien de désinscription dans chaque mail. Les anciens clients sans accord sont exclus (le texte « vous avez accepté de recevoir nos conseils » serait faux pour eux).
+- Textes dans marketing.starterTest, 10 langues.
+- À faire côté propriétaire : créer le secret cronSecret (Secret Manager, 32 caractères ou plus), puis ajouter CRON_SECRET dans apphosting.yaml (sans le secret, le déploiement échouerait).

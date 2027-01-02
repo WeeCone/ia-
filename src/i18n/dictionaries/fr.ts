@@ -774,6 +774,15 @@ export const fr = {
       thanks: "C'est noté. Vous pouvez changer d'avis à tout moment depuis le lien en bas de nos e-mails.",
     },
     unsubscribed: { title: "Vous êtes désinscrit", text: "Vous ne recevrez plus d'e-mails de conseils ou d'offres de Scanzivo. Les e-mails liés à votre compte et à vos paiements continuent." },
+    starterTest: {
+      subject: (first: string) => `Starter à ${first} le premier mois`,
+      heading: (first: string) => `Testez Scanzivo pour ${first}`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Vous avez un compte Scanzivo et vous n'avez pas encore essayé un pack. Voici de quoi tester à petit prix : le premier mois du pack Starter à ${first}, au lieu de ${normal}.`,
+          `Starter donne une analyse par jour, avec le verdict et le plan chiffré (entrée, stop, objectifs). Au moment de payer, entrez le code ${code}. Offre valable jusqu'au ${until}, puis ${normal} par mois, sans engagement : vous pouvez résilier à tout moment.`,
+      ],
+      cta: "Profiter de l'offre",
+    },
     relance: {
       sentBecause: "Vous recevez cet e-mail parce que vous avez accepté de recevoir les conseils de Scanzivo.",
       unsubscribe: "Se désinscrire",

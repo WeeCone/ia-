@@ -758,6 +758,15 @@ export const ko: Dict = {
       thanks: "확인했습니다. 이메일 하단의 링크에서 언제든 설정을 바꾸실 수 있습니다.",
     },
     unsubscribed: { title: "수신 거부가 완료되었습니다", text: "이제 Scanzivo의 이용 팁이나 혜택 안내 이메일은 발송되지 않습니다. 계정 및 결제와 관련된 이메일은 계속 발송됩니다." },
+    starterTest: {
+      subject: (first: string) => `Starter 첫 달 ${first}`,
+      heading: (first: string) => `Scanzivo를 ${first}에 체험해 보세요`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Scanzivo 계정이 있지만 아직 플랜을 사용해 보지 않으셨다면, Starter 플랜 첫 달을 ${first}(정가 ${normal})에 체험해 보세요.`,
+          `Starter는 하루 한 번 분석과 결론, 수치가 담긴 플랜(진입, 손절, 목표)을 제공합니다. 결제할 때 코드 ${code}를 입력하세요. ${until}까지 유효하며, 이후에는 월 ${normal}이고 약정은 없습니다. 언제든 해지할 수 있습니다.`,
+      ],
+      cta: "혜택 받기",
+    },
     relance: {
       sentBecause: "Scanzivo의 이용 팁 수신에 동의하셨기 때문에 이 이메일을 받으셨습니다.",
       unsubscribe: "수신 거부",

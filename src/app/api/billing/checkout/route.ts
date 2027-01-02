@@ -151,7 +151,7 @@ function sessionParams(
     locale,
     metadata,
     // Black Friday: the coupon takes the first invoice down; the next ones are at the normal price.
-    ...(coupon ? { discounts: [{ coupon }] } : {}),
+    ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
     ...(subscription
       ? { mode: "subscription" as const, subscription_data: { metadata } }
       : { mode: "payment" as const, payment_intent_data: { metadata } }),

@@ -758,6 +758,15 @@ export const vi: Dict = {
       thanks: "Đã ghi nhận. Bạn có thể đổi ý bất cứ lúc nào qua liên kết ở cuối email của chúng tôi.",
     },
     unsubscribed: { title: "Bạn đã hủy đăng ký", text: "Bạn sẽ không nhận thêm email về mẹo hoặc ưu đãi từ Scanzivo. Email liên quan đến tài khoản và thanh toán của bạn vẫn được gửi." },
+    starterTest: {
+      subject: (first: string) => `Starter tháng đầu chỉ ${first}`,
+      heading: (first: string) => `Dùng thử Scanzivo với ${first}`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Bạn đã có tài khoản Scanzivo nhưng chưa thử gói nào. Đây là cách dùng thử giá thấp: tháng đầu của gói Starter chỉ ${first}, thay vì ${normal}.`,
+          `Starter cho một phân tích mỗi ngày, kèm kết luận và kế hoạch có số liệu (điểm vào, dừng lỗ, mục tiêu). Khi thanh toán, nhập mã ${code}. Ưu đãi có hiệu lực đến ${until}, sau đó ${normal} mỗi tháng, không ràng buộc: hủy bất cứ lúc nào.`,
+      ],
+      cta: "Nhận ưu đãi",
+    },
     relance: {
       sentBecause: "Bạn nhận email này vì bạn đã đồng ý nhận các mẹo từ Scanzivo.",
       unsubscribe: "Hủy đăng ký",

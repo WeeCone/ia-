@@ -775,6 +775,15 @@ export const de: Dict = {
       thanks: "Vermerkt. Sie können es sich jederzeit anders überlegen, über den Link am Ende unserer E-Mails.",
     },
     unsubscribed: { title: "Sie sind abgemeldet", text: "Sie erhalten keine Tipps oder Angebote von Scanzivo mehr per E-Mail. E-Mails zu Ihrem Konto und Ihren Zahlungen erhalten Sie weiterhin." },
+    starterTest: {
+      subject: (first: string) => `Starter im ersten Monat für ${first}`,
+      heading: (first: string) => `Testen Sie Scanzivo für ${first}`,
+      lines: (first: string, normal: string, code: string, until: string) => [
+          `Sie haben ein Scanzivo-Konto und noch kein Paket ausprobiert. So testen Sie zum kleinen Preis: der erste Monat des Starter-Pakets für ${first} statt ${normal}.`,
+          `Starter bietet eine Analyse pro Tag, mit Urteil und Plan samt Zahlen (Einstieg, Stopp, Ziele). Geben Sie beim Bezahlen den Code ${code} ein. Das Angebot gilt bis ${until}, danach ${normal} pro Monat, ohne Bindung: jederzeit kündbar.`,
+      ],
+      cta: "Angebot nutzen",
+    },
     relance: {
       sentBecause: "Sie erhalten diese E-Mail, weil Sie zugestimmt haben, die Tipps von Scanzivo zu erhalten.",
       unsubscribe: "Abbestellen",

@@ -1,7 +1,9 @@
 import "server-only";
 import { Resend } from "resend";
 import { INTL_LOCALE, localePath, type Locale } from "@/i18n/config";
-import { formatEur, formatPrice } from "@/i18n/format";
+import { formatEur, formatMoney, formatPrice } from "@/i18n/format";
+import { offerPrice } from "@/lib/plans";
+import { STARTER_TEST } from "@/lib/promo";
 import { DICTIONARIES, type Dict } from "@/i18n/dictionaries";
 
 let client: Resend | null = null;
@@ -265,6 +267,64 @@ export async function sendRelanceEmail(to: string, name: string | null, stage: "
   });
   if (error) {
     console.error("relance email failed", error);
+    return false;
+  }
+  return true;
+}
+
+/**
+ * The Starter test offer (first month at 5 % of the price, with a code entered at payment), only for accounts that agreed
+ * to receive offers (marketingConsent). Always with the way to unsubscribe, in the page and in the mail headers.
+ */
+export async function sendStarterTestEmail(to: string, name: string | null, code: string, appUrl: string, locale: Locale, unsubscribe: string) {
+  const resend = getResend();
+  if (!resend || !process.env.EMAIL_FROM) {
+    console.warn("starter test email skipped: RESEND_API_KEY / EMAIL_FROM not set");
+    return false;
+  }
+  const m = DICTIONARIES[locale].marketing;
+  const { amount, currency } = offerPrice(locale, "starter");
+  const normal = formatMoney(locale, amount, currency);
+  const first = formatMoney(locale, Math.round(amount * (100 - STARTER_TEST.percentOff)) / 100, currency);
+  const until = new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(STARTER_TEST.endsAt));
+  const content = m.starterTest;
+  const lines = content.lines(first, normal, code, until);
+  const url = `${appUrl}${localePath(locale, "/pricing")}`;
+  const disclaimer = DICTIONARIES[locale].welcomeEmail.disclaimer;
+  const paragraph = (text: string) => `<p style="margin:0 0 14px;line-height:1.6;color:#94a3b8">${escapeHtml(text)}</p>`;
+  const { error } = await resend.emails.send({
+    from: process.env.EMAIL_FROM,
+    to,
+    subject: content.subject(first),
+    headers: { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    text: [name ? `${name},` : "", ...lines, "", `${content.cta} : ${url}`, "", disclaimer, "", m.relance.sentBecause, `${m.relance.unsubscribe} : ${unsubscribe}`, m.relance.sender].filter((line, index) => line !== "" || index > 0).join("\n"),
+    html: `<!doctype html>
+<html lang="${locale}">
+  <body style="margin:0;background:#0b0f19;font-family:Arial,Helvetica,sans-serif;color:#f1f5f9">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0f19;padding:32px 16px">
+      <tr><td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#151d2c;border:2px solid #263247">
+          <tr><td style="padding:20px 28px;border-bottom:2px solid #263247">
+            <img src="${appUrl}/brand/scanzivo-logo-transparent.png" alt="Scanzivo" width="180" height="52" style="display:block;border:0">
+          </td></tr>
+          <tr><td style="padding:32px 28px">
+            <h1 style="margin:0 0 20px;font-size:28px;line-height:1.15">${escapeHtml(content.heading(first))}</h1>
+            ${lines.map(paragraph).join("\n            ")}
+            <a href="${url}" style="display:inline-block;margin-top:14px;background:#00f5a0;color:#0b0f19;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px">${escapeHtml(content.cta)}</a>
+          </td></tr>
+          <tr><td style="padding:16px 28px;border-top:2px solid #263247;font-size:12px;line-height:1.6;color:#94a3b8">
+            ${escapeHtml(disclaimer)}<br><br>
+            ${escapeHtml(m.relance.sentBecause)} <a href="${unsubscribe}" style="color:#94a3b8">${escapeHtml(m.relance.unsubscribe)}</a><br>
+            ${escapeHtml(m.relance.sender)}
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>`,
+  });
+  if (error) {
+    console.error("starter test email failed", error);
     return false;
   }
   return true;

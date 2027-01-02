@@ -9,7 +9,7 @@ import { getStripe } from "./stripe";
  */
 const products: Partial<Record<Offer, Promise<string>>> = {};
 
-function productFor(offer: Offer) {
+export function productFor(offer: Offer) {
   products[offer] ??= (async () => {
     const stripe = getStripe();
     if (offer === "starter") {
